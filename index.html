@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>✨ 喂！这位小可爱 · 专属心动惊喜 ✨</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #ffdde1, #ee9ca7);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Quicksand', 'Poppins', 'Comic Neue', sans-serif;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+            cursor: pointer;
+        }
+
+        /* 漂浮梦幻泡泡背景 */
+        .bubble-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,240,0.8), rgba(255,200,210,0.4));
+            border-radius: 50%;
+            box-shadow: inset 2px 2px 8px rgba(255,255,255,0.6), 0 0 12px rgba(255,105,130,0.5);
+            animation: floatBubble 8s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes floatBubble {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.5; }
+            100% { transform: translateY(-80px) translateX(30px) rotate(8deg); opacity: 0.9; }
+        }
+
+        /* 主卡片 魔法城堡风格 */
+        .magic-container {
+            position: relative;
+            z-index: 20;
+            max-width: 800px;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .wonder-card {
+            background: rgba(255, 247, 245, 0.96);
+            backdrop-filter: blur(6px);
+            border-radius: 90px 70px 110px 70px;
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.2), 0 0 0 8px rgba(255, 210, 220, 0.7);
+            padding: 2rem 1.8rem 2.5rem;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .sparkle-title {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e65c7b, #ff9980, #ffcb77);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .lovely-name {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #c44569;
+            text-shadow: 0 6px 14px #ffb7c5;
+            margin: 0.3rem 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cute-badge {
+            background: #ffe3ea;
+            border-radius: 50px;
+            padding: 6px 20px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #b34262;
+            font-size: 0.9rem;
+        }
+
+        .main-question {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: #ffeef2;
+            padding: 0.7rem;
+            border-radius: 70px;
+            margin: 20px 0 15px;
+            color: #47232e;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        /* 戳泡泡小游戏专区 */
+        .game-zone {
+            background: #ffeef4e0;
+            border-radius: 60px;
+            padding: 1.2rem;
+            margin: 15px 0 20px;
+            box-shadow: inset 0 1px 4px #fff8fa, 0 12px 18px rgba(0,0,0,0.1);
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding: 0 8px;
+        }
+
+        .game-title {
+            font-weight: 800;
+            color: #ce5172;
+            font-size: 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .score-board {
+            background: #ffdae2;
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-weight: bold;
+            color: #982b4b;
+            font-size: 1.2rem;
+        }
+
+        /* 泡泡画布 */
+        .bubble-canvas {
+            background: rgba(255, 220, 230, 0.5);
+            border-radius: 55px;
+            min-height: 280px;
+            position: relative;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            padding: 22px 15px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .pop-bubble {
+            background: radial-gradient(circle at 35% 35%, #ffb7ca, #ff809f);
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2), inset 0 -4px 0 rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.1s cubic-bezier(0.34, 1.2, 0.8, 1);
+            animation: bobble 1.8s infinite alternate;
+            backdrop-filter: blur(1px);
+        }
+
+        @keyframes bobble {
+            0% { transform: translateY(0px) scale(1);}
+            100% { transform: translateY(-8px) scale(1.02);}
+        }
+
+        .pop-bubble:active {
+            transform: scale(0.85);
+            transition: 0.03s;
+        }
+
+        .bubble-text {
+            font-weight: bold;
+            font-size: 1rem;
+            background-color: rgba(255,255,210,0.8);
+            color: #c33e62;
+            border-radius: 40px;
+            padding: 4px 10px;
+            margin-top: 8px;
+            font-size: 0.75rem;
+        }
+
+        /* 控制区 */
+        .game-control {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 18px;
+        }
+
+        .mini-btn {
+            background: #ffb7c7;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            color: #5f2a3b;
+            transition: 0.2s;
+            cursor: pointer;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .mini-btn:active { transform: scale(0.96);}
+
+        /* 超大按钮区 */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 30px 0 15px;
+            position: relative;
+        }
+
+        .btn-lovely {
+            border: none;
+            font-size: 1.4rem;
+            font-weight: bold;
+            padding: 14px 40px;
+            border-radius: 80px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-yes-cute {
+            background: linear-gradient(135deg, #ff708d, #ff385f);
+            color: white;
+        }
+
+        .btn-funny {
+            background: linear-gradient(135deg, #a86f7c, #c6879b);
+            color: #fff2f5;
+        }
+
+        .btn-lovely:hover {
+            transform: translateY(-5px) scale(1.02);
+            filter: brightness(1.02);
+        }
+
+        /* 惊喜全屏 豪华版 */
+        .surprise-castle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, #ffb7c3, #e6537a);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            backdrop-filter: blur(6px);
+            animation: castleRise 0.55s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        @keyframes castleRise {
+            from { opacity: 0; transform: scale(0.92); backdrop-filter: blur(0px);}
+            to { opacity: 1; transform: scale(1); backdrop-filter: blur(6px);}
+        }
+
+        .gift-box {
+            background: #fffbf0;
+            border-radius: 75px;
+            max-width: 550px;
+            width: 85%;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 35px 50px rgba(0,0,0,0.3);
+            border: 4px solid #ffcddc;
+        }
+
+        .final-heart {
+            font-size: 5rem;
+            color: #ff3b5c;
+            animation: giantHeartBeat 0.9s infinite alternate;
+        }
+
+        @keyframes giantHeartBeat {
+            0% { transform: scale(1); text-shadow: 0 0 5px #ffe0e7;}
+            100% { transform: scale(1.2); text-shadow: 0 0 25px #ff8aaa;}
+        }
+
+        .final-text {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 15px 0;
+            color: #ad3f5a;
+        }
+
+        .sweet-quote {
+            background: #ffeef2;
+            border-radius: 45px;
+            padding: 1.2rem;
+            margin: 15px 0;
+            font-style: italic;
+            font-weight: 500;
+            color: #ab4868;
+        }
+
+        /* 飘落花瓣/糖果效果 */
+        .floating-candy {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.8rem;
+            z-index: 1100;
+            animation: fallSweet 2.4s ease-in forwards;
+        }
+
+        @keyframes fallSweet {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1;}
+            100% { transform: translateY(100vh) rotate(25deg); opacity: 0;}
+        }
+
+        .hint-message {
+            font-size: 0.8rem;
+            margin-top: 12px;
+            color: #b15f78;
+        }
+
+        @media (max-width: 650px) {
+            .pop-bubble { width: 65px; height: 65px; font-size: 2rem;}
+            .btn-lovely { padding: 12px 28px; font-size: 1.2rem;}
+            .lovely-name { font-size: 2rem;}
+            .main-question { font-size: 1.4rem;}
+        }
+    </style>
+</head>
+<body>
+
+<div class="bubble-bg" id="floatingBubbles"></div>
+
+<div class="magic-container">
+    <div class="wonder-card">
+        <div class="sparkle-title">✨ 叮咚！ 一封会魔法的心动邀请函 ✨</div>
+        <div class="lovely-name">
+            <i class="fas fa-crown" style="color:#ffb347;"></i> 陈思思小宝贝 <i class="fas fa-crown" style="color:#ffb347;"></i>
+        </div>
+        <div class="cute-badge"><i class="fas fa-star"></i> 全宇宙最甜的女孩 <i class="fas fa-star"></i></div>
+        
+        <div class="main-question">
+            🌸 你愿意永远做我的小朋友吗？ 🌸
+        </div>
+
+        <!-- 戳泡泡收集甜蜜值游戏 -->
+        <div class="game-zone">
+            <div class="game-header">
+                <div class="game-title">
+                    <i class="fas fa-soap"></i> 戳破爱心泡泡 · 收集甜蜜值
+                </div>
+                <div class="score-board">
+                    💗 甜蜜值 <span id="sweetScore">0</span> / <span id="maxSweet">24</span>
+                </div>
+            </div>
+            <div class="bubble-canvas" id="bubbleContainer">
+                <!-- 动态生成8个泡泡 -->
+            </div>
+            <div class="game-control">
+                <button class="mini-btn" id="resetBubblesBtn"><i class="fas fa-refresh"></i> 刷新泡泡</button>
+                <div class="hint-message">💖 戳破泡泡获得甜蜜值，集满24点出现大彩蛋！点击「我愿意」释放终极告白 💖</div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-lovely btn-yes-cute" id="finalYesBtn"><i class="fas fa-heart"></i> 我愿意！超超超愿意！</button>
+            <button class="btn-lovely btn-funny" id="naughtyBtn"><i class="fas fa-smile-wink"></i> 哼～ 我才不 ... 才怪！</button>
+        </div>
+        <div class="cute-badge" style="background:#ffe1ea;"><i class="fas fa-gift"></i> 戳泡泡 + 戳傲娇按钮 = 浪漫爆炸 ❤️</div>
+    </div>
+</div>
+
+<!-- 终极惊喜城堡 -->
+<div class="surprise-castle" id="grandSurprise">
+    <div class="gift-box">
+        <div class="final-heart">
+            <i class="fas fa-heart"></i>
+        </div>
+        <div class="final-text">
+            💞 我就知道你舍不得让我失望 💞
+        </div>
+        <div class="sweet-quote">
+            🌙 陈思思，你是我遇见最美好的意外 🌙<br>
+            从今往后，你的每一天我都会宠着、护着、甜甜的爱你。<br>
+            🍬 你就是我的首选，唯一的偏爱 🍬
+        </div>
+        <div class="sweet-quote" style="background:#ffe5ec; font-size:0.95rem;">
+            🎀 愿你永远笑靥如花，愿我永远把你捧在手心 🎀
+        </div>
+        <button class="mini-btn" id="closeSurpriseBtn" style="margin-top: 15px; background:#ff9bb3; padding:12px 30px;"><i class="fas fa-redo-alt"></i> 再玩一次，重温心动</button>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ========= 1. 漂浮气泡背景 =========
+        const bgBubbles = document.getElementById('floatingBubbles');
+        for (let i = 0; i < 35; i++) {
+            let bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            let size = Math.random() * 45 + 15;
+            bubble.style.width = size + 'px';
+            bubble.style.height = size + 'px';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.top = Math.random() * 100 + '%';
+            bubble.style.animationDuration = Math.random() * 8 + 5 + 's';
+            bubble.style.animationDelay = Math.random() * 8 + 's';
+            bubble.style.opacity = Math.random() * 0.6 + 0.2;
+            bgBubbles.appendChild(bubble);
+        }
+
+        // ========= 2. 泡泡小游戏核心 =========
+        const bubbleContainer = document.getElementById('bubbleContainer');
+        const sweetSpan = document.getElementById('sweetScore');
+        const maxSweetSpan = document.getElementById('maxSweet');
+        let currentSweet = 0;
+        const targetSweet = 24;
+        maxSweetSpan.innerText = targetSweet;
+        
+        // 泡泡数据
+        let bubblesList = [];  // 存储每个泡泡的DOM及是否已戳
+        const BUBBLE_COUNT = 8;
+        let popAudioSupported = true; // 使用视觉反馈代替声音
+        
+        // 更新甜蜜显示
+        function updateSweetUI() {
+            sweetSpan.innerText = currentSweet;
+            if (currentSweet >= targetSweet) {
+                // 集满特效 + 额外惊喜
+                if (!window.fullSweetTriggered) {
+                    window.fullSweetTriggered = true;
+                    triggerSweetFullEvent();
+                }
+            }
+        }
+        
+        // 全甜蜜特效(烟花 + 糖果雨)
+        function triggerSweetFullEvent() {
+            // 糖果雨
+            for (let i = 0; i < 60; i++) {
+                setTimeout(() => {
+                    let candy = document.createElement('div');
+                    candy.className = 'floating-candy';
+                    const icons = ['🌸','💖','🍬','🍭','🎀','❤️','✨','🍫'];
+                    candy.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+                    candy.style.left = Math.random() * 100 + '%';
+                    candy.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    document.body.appendChild(candy);
+                    setTimeout(() => candy.remove(), 2500);
+                }, i * 35);
+            }
+            // 显示漂浮提示
+            const msgDiv = document.createElement('div');
+            msgDiv.style.position = 'fixed';
+            msgDiv.style.top = '40%';
+            msgDiv.style.left = '50%';
+            msgDiv.style.transform = 'translate(-50%, -50%)';
+            msgDiv.style.backgroundColor = '#fff0f0';
+            msgDiv.style.padding = '18px 28px';
+            msgDiv.style.borderRadius = '60px';
+            msgDiv.style.fontWeight = 'bold';
+            msgDiv.style.fontSize = '1.5rem';
+            msgDiv.style.zIndex = '1100';
+            msgDiv.style.boxShadow = '0 10px 25px rgba(0,0,0,0.2)';
+            msgDiv.style.border = '3px solid #ff99bb';
+            msgDiv.innerHTML = '🎉 哇！甜蜜值爆表！🎉<br>快点击「我愿意」解锁终极浪漫！';
+            msgDiv.style.color = '#c44569';
+            msgDiv.style.textAlign = 'center';
+            document.body.appendChild(msgDiv);
+            setTimeout(() => msgDiv.remove(), 3000);
+        }
+        
+        // 重置泡泡 (刷新所有的泡泡)
+        function resetBubbles(keepSweet = false) {
+            if (!keepSweet) {
+                currentSweet = 0;
+                window.fullSweetTriggered = false;
+                updateSweetUI();
+            }
+            bubbleContainer.innerHTML = '';
+            bubblesList = [];
+            // 创建8个新泡泡，每个带随机小表情
+            const emotions = ['✨','💖','🌸','💗','🥰','😘','🐣','🍬','🍭','🎈'];
+            for (let i = 0; i < BUBBLE_COUNT; i++) {
+                const bubbleDiv = document.createElement('div');
+                bubbleDiv.className = 'pop-bubble';
+                const randomEmoji = emotions[Math.floor(Math.random() * emotions.length)];
+                bubbleDiv.innerHTML = `<span>${randomEmoji}</span>`;
+                bubbleDiv.setAttribute('data-popped', 'false');
+                bubbleDiv.setAttribute('data-bubble-id', i);
+                // 增加一个小浮动文字
+                const subSpan = document.createElement('div');
+                subSpan.className = 'bubble-text';
+                const subTexts = ['戳我', '❤️', '+3', '甜度+3', '啵啵'];
+                subSpan.innerText = subTexts[Math.floor(Math.random() * subTexts.length)];
+                bubbleDiv.appendChild(subSpan);
+                
+                bubbleDiv.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (bubbleDiv.getAttribute('data-popped') === 'true') return;
+                    // 戳破效果
+                    bubbleDiv.setAttribute('data-popped', 'true');
+                    bubbleDiv.style.transform = 'scale(0)';
+                    bubbleDiv.style.opacity = '0';
+                    bubbleDiv.style.transition = '0.12s';
+                    // 增加甜蜜值 3~5点
+                    let increment = Math.floor(Math.random() * 4) + 3;  // 3~6
+                    let newSweet = currentSweet + increment;
+                    if (newSweet > targetSweet) newSweet = targetSweet;
+                    currentSweet = newSweet;
+                    updateSweetUI();
+                    // 显示飘浮 "+甜度" 效果
+                    const popEffect = document.createElement('div');
+                    popEffect.innerText = `+${increment} 甜度 💕`;
+                    popEffect.style.position = 'absolute';
+                    popEffect.style.left = (e.clientX - 20) + 'px';
+                    popEffect.style.top = (e.clientY - 30) + 'px';
+                    popEffect.style.fontSize = '1.3rem';
+                    popEffect.style.fontWeight = 'bold';
+                    popEffect.style.color = '#ff3060';
+                    popEffect.style.pointerEvents = 'none';
+                    popEffect.style.zIndex = '999';
+                    popEffect.style.transition = 'all 0.6s';
+                    popEffect.style.opacity = '1';
+                    document.body.appendChild(popEffect);
+                    setTimeout(() => {
+                        popEffect.style.opacity = '0';
+                        popEffect.style.transform = 'translateY(-40px)';
+                        setTimeout(() => popEffect.remove(), 600);
+                    }, 20);
+                    
+                    // 播放类似“啵”的视觉反馈
+                    bubbleDiv.style.boxShadow = '0 0 0 4px #ffccdd';
+                    setTimeout(() => {
+                        bubbleDiv.remove();
+                    }, 150);
+                    
+                    // 如果甜蜜值满，自动触发表情庆祝
+                    if (currentSweet >= targetSweet && !window.fullSweetTriggered) {
+                        window.fullSweetTriggered = true;
+                        triggerSweetFullEvent();
+                    }
+                });
+                
+                bubbleContainer.appendChild(bubbleDiv);
+                bubblesList.push(bubbleDiv);
+            }
+        }
+        
+        // 刷新所有泡泡（不重置甜蜜值但刷新新一批泡泡? 但要避免滥用: 重置时会刷新，但甜蜜值不变会不准确？）
+        function refreshBubblesOnly() {
+            // 刷新未戳破的泡泡，但保持当前甜蜜值
+            const unpopped = bubblesList.filter(b => b && b.getAttribute && b.getAttribute('data-popped') === 'false');
+            if (unpopped.length === 0 && currentSweet < targetSweet) {
+                // 如果所有泡泡都破了而且甜蜜没满，重新生成8个全新泡泡
+                resetBubbles(true);
+            } else {
+                // 只重新生成未戳破的泡泡？保持简单起见，直接重置所有泡泡，但甜蜜值不变
+                // 需要保留甜蜜值
+                const oldSweet = currentSweet;
+                const oldFullFlag = window.fullSweetTriggered;
+                resetBubbles(true);
+                currentSweet = oldSweet;
+                window.fullSweetTriggered = oldFullFlag;
+                updateSweetUI();
+            }
+        }
+        
+        // 初次初始化
+        resetBubbles(false);
+        const resetBtn = document.getElementById('resetBubblesBtn');
+        resetBtn.addEventListener('click', () => {
+            refreshBubblesOnly();
+        });
+        
+        // ========= 3. 傲娇按钮的魔法 (丰富互动) =========
+        const naughtyBtn = document.getElementById('naughtyBtn');
+        let naughtyClickCount = 0;
+        let yesBtnElement = document.getElementById('finalYesBtn');
+        let yesScaleFactor = 1;
+        
+        naughtyBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            naughtyClickCount++;
+            // 每次点傲娇按钮会增加甜蜜值2~5点 (傲娇但内心其实很甜)
+            let inc = Math.floor(Math.random() * 5) + 2;
+            let newSweet = currentSweet + inc;
+            if (newSweet > targetSweet) newSweet = targetSweet;
+            currentSweet = newSweet;
+            updateSweetUI();
+            // 飘浮甜心
+            const heartPop = document.createElement('div');
+            heartPop.innerHTML = '😳 才不要... 诶 好感+' + inc;
+            heartPop.style.position = 'fixed';
+            heartPop.style.left = (e.clientX - 50) + 'px';
+            heartPop.style.top = (e.clientY - 60) + 'px';
+            heartPop.style.backgroundColor = '#ffe0e7';
+            heartPop.style.padding = '5px 12px';
+            heartPop.style.borderRadius = '40px';
+            heartPop.style.fontWeight = 'bold';
+            heartPop.style.fontSize = '0.85rem';
+            heartPop.style.color = '#b14264';
+            heartPop.style.zIndex = '1000';
+            heartPop.style.transition = '1s';
+            document.body.appendChild(heartPop);
+            setTimeout(() => { heartPop.style.opacity = '0'; heartPop.style.transform = 'translateY(-50px)'; setTimeout(() => heartPop.remove(), 900); }, 50);
+            
+            // 让愿意按钮逐渐变大 (越傲娇越心动)
+            if (naughtyClickCount <= 6) {
+                let newScale = 1 + (naughtyClickCount * 0.05);
+                yesBtnElement.style.transform = `scale(${newScale})`;
+                yesScaleFactor = newScale;
+                yesBtnElement.style.transition = 'transform 0.2s';
+            } else {
+                // 超多次旋转可爱特效
+                naughtyBtn.style.transform = 'rotate(2deg)';
+                setTimeout(() => naughtyBtn.style.transform = '', 200);
+                if (naughtyClickCount >= 10 && currentSweet < targetSweet) {
+                    let bonus = 5;
+                    currentSweet = Math.min(targetSweet, currentSweet + bonus);
+                    updateSweetUI();
+                    const bonusMsg = document.createElement('div');
+                    bonusMsg.innerText = '💗 投降啦！送你额外甜蜜值 💗';
+                    bonusMsg.style.position = 'fixed'; bonusMsg.style.bottom = '20%'; bonusMsg.style.left = '50%'; bonusMsg.style.transform = 'translateX(-50%)'; 
+                    bonusMsg.style.background = '#ffb7c5'; bonusMsg.style.padding = '8px 20px'; bonusMsg.style.borderRadius = '30px';
+                    document.body.appendChild(bonusMsg);
+                    setTimeout(() => bonusMsg.remove(), 1800);
+                }
+            }
+            // 偶尔飘落花瓣
+            if (naughtyClickCount % 3 === 0) {
+                for (let i=0;i<8;i++) {
+                    let petal = document.createElement('div');
+                    petal.className = 'floating-candy';
+                    petal.innerHTML = '🌸';
+                    petal.style.left = Math.random() * 100 + '%';
+                    petal.style.fontSize = '1.2rem';
+                    document.body.appendChild(petal);
+                    setTimeout(() => petal.remove(), 2000);
+                }
+            }
+            // 如果甜蜜值满，提示终极惊喜
+            if (currentSweet >= targetSweet && !window.fullSweetTriggered) {
+                window.fullSweetTriggered = true;
+                triggerSweetFullEvent();
+            }
+        });
+        
+        // ========= 4. 终极“我愿意”按钮 =========
+        const finalYes = document.getElementById('finalYesBtn');
+        const surpriseCastle = document.getElementById('grandSurprise');
+        const closeSurprise = document.getElementById('closeSurpriseBtn');
+        
+        function showUltimateSurprise() {
+            if (surpriseCastle.style.display === 'flex') return;
+            // 如果甜蜜值没满，也允许看结局，但增加甜蜜值再给额外浪漫
+            if (currentSweet < targetSweet) {
+                let lack = targetSweet - currentSweet;
+                currentSweet = targetSweet;
+                updateSweetUI();
+                const tip = document.createElement('div');
+                tip.innerText = `✨ 因为你的勇敢，甜蜜值瞬间满格！ ✨`;
+                tip.style.position = 'fixed'; tip.style.top = '30%'; tip.style.left = '50%'; tip.style.transform = 'translateX(-50%)';
+                tip.style.background = '#fee3ea'; tip.style.padding = '12px 28px'; tip.style.borderRadius = '48px'; tip.style.zIndex = '1100';
+                document.body.appendChild(tip);
+                setTimeout(() => tip.remove(), 2000);
+                window.fullSweetTriggered = true;
+                triggerSweetFullEvent();
+            }
+            surpriseCastle.style.display = 'flex';
+            // 额外下糖果雨
+            for (let i=0;i<80;i++) {
+                setTimeout(() => {
+                    let rain = document.createElement('div');
+                    rain.className = 'floating-candy';
+                    rain.innerHTML = ['❤️','🌸','🍬','🎀','💖','✨','🍭'][Math.floor(Math.random()*7)];
+                    rain.style.left = Math.random() * 100 + '%';
+                    rain.style.fontSize = (Math.random() * 28 + 15) + 'px';
+                    document.body.appendChild(rain);
+                    setTimeout(() => rain.remove(), 2800);
+                }, i * 40);
+            }
+        }
+        
+        finalYes.addEventListener('click', () => {
+            showUltimateSurprise();
+        });
+        
+        closeSurprise.addEventListener('click', () => {
+            surpriseCastle.style.display = 'none';
+            // 复位一些样式但不重置甜蜜值，保留甜蜜回忆
+            // 但将愿意按钮缩放还原
+            yesBtnElement.style.transform = 'scale(1)';
+            yesScaleFactor = 1;
+            naughtyClickCount = 0;
+            // 可选刷新泡泡以保持可玩(不重置甜蜜)
+            refreshBubblesOnly();
+            const msg = document.createElement('div');
+            msg.innerText = '💗 甜蜜延续，可以继续戳泡泡收集爱意 💗';
+            msg.style.position = 'fixed'; msg.style.bottom = '20px'; msg.style.left = '50%'; msg.style.transform = 'translateX(-50%)';
+            msg.style.backgroundColor = '#ffe2ea'; msg.style.padding = '8px 18px'; msg.style.borderRadius = '30px';
+            document.body.appendChild(msg);
+            setTimeout(() => msg.remove(), 2000);
+        });
+        
+        // 额外彩蛋: 点击背景泡泡飘动
+        document.body.addEventListener('click', function(e) {
+            if(e.target.classList && e.target.classList.contains('pop-bubble')) return;
+            let ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            ripple.style.width = '10px'; ripple.style.height = '10px';
+            ripple.style.borderRadius = '50%';
+            ripple.style.backgroundColor = '#ffa5bc';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.transition = '0.5s';
+            ripple.style.pointerEvents = 'none';
+            document.body.appendChild(ripple);
+            setTimeout(() => {
+                ripple.style.transform = 'scale(10)';
+                ripple.style.opacity = '0';
+                setTimeout(() => ripple.remove(), 500);
+            }, 10);
+        });
+        
+        // 控制台专属告白
+        console.log("%c💖 陈思思小朋友，欢迎来到你的专属心动世界 💖", "color:#ff5c8a; font-size:18px; font-weight:bold;");
+        console.log("%c戳泡泡+点傲娇按钮，甜蜜值集满会解锁超甜彩蛋哟", "color:#b35776");
+    })();
+</script>
+</body>
+</html>
